@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Sofiat Longe Portfolio</title>
+    <style>
+        /* General Page Settings */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sleek Top Navigation Menu */
+        header {
+            background-color: #002244; /* Deep Academic Navy Blue */
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffcc00; /* Warm Accent Gold on hover */
+        }
+
+        /* Main Content Layout Container */
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #002244;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #002244;
+            padding-bottom: 5px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #002244;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #fcfdfe;
+            transition: border-color 0.3s ease;
+        }
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #002244;
+        }
+
+        /* Action Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .btn {
+            background-color: #002244;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #004080;
+        }
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-reset:hover {
+            background-color: #cbd5e0;
+        }
+
+        /* Professional Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="projects.html">Projects</a>
+            <a href="planner.html">Planner</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Connect with Me</h2>
+        <p>If you would like to discuss cybersecurity concepts, academic collaborations, or have questions regarding my project lab works, please feel free to fill out the form below.</p>
+        
+        <!-- Contact Form -->
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" placeholder="Enter your complete name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" placeholder="example@domain.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" placeholder="e.g. 08012345678">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message Details:</label>
+                <textarea id="message" rows="5" placeholder="Type your context or questions here..."></textarea>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn">Send Message</button>
+                <button type="reset" id="resetBtn" class="btn btn-reset">Reset Form</button>
+            </div>
+        </form>
+        <div id="formFeedback" style="margin-top: 15px; text-align: center; font-weight: bold; font-size: 1.1rem;"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const feedback = document.getElementById('formFeedback');
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phonePattern = /^[0-9]+$/;
+
+            // 1. Check for empty fields
+            if (name === "" || email === "" || phone === "" || message === "") {
+                feedback.style.color = "#dc3545";
+                feedback.textContent = "Error: All fields are required.";
+                return;
+            }
+
+            // 2. Validate email format
+            if (!emailPattern.test(email)) {
+                feedback.style.color = "#dc3545";
+                feedback.textContent = "Error: Please enter a valid email address.";
+                return;
+            }
+
+            // 3. Validate phone number format (digits only)
+            if (!phonePattern.test(phone)) {
+                feedback.style.color = "#dc3545";
+                feedback.textContent = "Error: Phone number must contain only digits.";
+                return;
+            }
+
+            // Success scenario
+            feedback.style.color = "#28a745";
+            feedback.textContent = "Success! Your message has been sent.";
+            
+            // Clear form fields
+            document.getElementById('contactForm').reset();
+        });
+
+        // Clear feedback message when form is reset
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('formFeedback').textContent = "";
+        });
+    </script>
+
+</body>
+</html>
